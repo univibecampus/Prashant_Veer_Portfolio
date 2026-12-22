@@ -78,6 +78,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const submitBtn = document.getElementById('submitBtn');
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+  function toReadableError(value, fallback = 'Could not send message.') {
+    if (!value) return fallback;
+    if (typeof value === 'string') {
+      const trimmed = value.trim();
+      return trimmed && trimmed !== '[object Object]' ? trimmed : fallback;
+    }
+    if (typeof value === 'object') {
+      if (typeof value.message === 'string' && value.message.trim()) return value.message.trim();
+      if (typeof value.error === 'string' && value.error.trim()) return value.error.trim();
+    }
+    return fallback;
+  }
+
   if (contactForm && formStatus && submitBtn) {
     let isSubmitting = false;
 
@@ -85,23 +98,34 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       if (isSubmitting) return;
 
-      const name = (document.getElementById('name')?.value || '').trim();
-      const email = (document.getElementById('email')?.value || '').trim();
-      const subject = (document.getElementById('subject')?.value || '').trim();
-      const message = (document.getElementById('message')?.value || '').trim();
-      const honey = (contactForm.querySelector('input[name="_honey"]')?.value || '').trim();
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const subjectInput = document.getElementById('subject');
+      const messageInput = document.getElementById('message');
+      const honeyInput = contactForm.querySelector('input[name="_honey"]');
+
+      const name = (nameInput?.value || '').trim();
+      const email = (emailInput?.value || '').trim();
+      const subject = (subjectInput?.value || '').trim();
+      const message = (messageInput?.value || '').trim();
+      const honey = (honeyInput?.value || '').trim();
 
       formStatus.className = 'form-status';
 
       if (!name || !email || !subject || !message) {
         formStatus.className = 'form-status error';
         formStatus.textContent = 'Please fill out Name, Email, Subject, and Message.';
+        if (!name) nameInput?.focus();
+        else if (!email) emailInput?.focus();
+        else if (!subject) subjectInput?.focus();
+        else messageInput?.focus();
         return;
       }
 
       if (!emailRegex.test(email)) {
         formStatus.className = 'form-status error';
         formStatus.textContent = 'Please enter a valid email address.';
+        emailInput?.focus();
         return;
       }
 
@@ -112,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
       formStatus.textContent = '';
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
 
       try {
         const endpoint = contactForm.getAttribute('action') || '/api/contact';
@@ -123,9 +147,20 @@ document.addEventListener('DOMContentLoaded', () => {
           signal: controller.signal
         });
 
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.ok) {
-          throw new Error(data.error || 'Failed to send message.');
+        const rawText = await response.text().catch(() => '');
+        let data = {};
+        try {
+          data = rawText ? JSON.parse(rawText) : {};
+        } catch {
+          data = { error: rawText };
+        }
+
+        if (!response.ok || !data?.ok) {
+          const serverMsg = toReadableError(
+            data?.error ?? data?.message ?? data,
+            `Request failed (${response.status}).`
+          );
+          throw new Error(serverMsg);
         }
 
         formStatus.className = 'form-status success';
@@ -133,8 +168,11 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.reset();
       } catch (err) {
         formStatus.className = 'form-status error';
-        const detail = err?.name === 'AbortError' ? 'Request timed out. ' : `${err?.message || 'Could not send message.'} `;
-        formStatus.innerHTML = `${detail}Email <a href="mailto:prashantveersingh0001@gmail.com" style="text-decoration:underline;">prashantveersingh0001@gmail.com</a> or message <a href="https://wa.me/918797334178" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp</a>.`;
+        const detail =
+          err?.name === 'AbortError'
+            ? 'Request timed out. Please try again.'
+            : toReadableError(err?.message, 'Could not send message.');
+        formStatus.innerHTML = `${detail} Email <a href="mailto:prashantveersingh0001@gmail.com" style="text-decoration:underline;">prashantveersingh0001@gmail.com</a> or message <a href="https://wa.me/918797334178" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp</a>.`;
       } finally {
         clearTimeout(timeoutId);
         isSubmitting = false;
