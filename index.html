@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Prashant Veer | Web Developer & Frontend Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Prashant Veer, a Computer Science Engineering student and Web Developer specializing in modern, responsive, and interactive websites using HTML5, CSS3, and JavaScript."
+  />
+  <meta
+    name="keywords"
+    content="Prashant Veer, Web Developer, Frontend Developer, Freelance Web Developer, HTML, CSS, JavaScript, Responsive Web Design, Agency Collaboration"
+  />
+  <meta name="author" content="Prashant Veer" />
+
+  <meta property="og:title" content="Prashant Veer | Web Developer & Frontend Developer" />
+  <meta
+    property="og:description"
+    content="I build modern, responsive and interactive websites that help businesses establish a strong digital presence."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://prashant-veer-portfolio.vercel.app/" />
+  <meta property="og:image" content="https://prashant-veer-portfolio.vercel.app/preview.png" />
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2310121A' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial, sans-serif' font-size='26' font-weight='700'%3EPV%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Prashant Veer Home">
+        <span class="brand-dot"></span>
+        <span>PRASHANT VEER</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a
+          href="https://drive.google.com/file/d/1Uv7fbphZDUY4fpM7DCqIPsFHjN4hbf_L/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-outline nav-resume-mobile"
+        >
+          <i class="fa-solid fa-download"></i> Download Resume
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          href="https://drive.google.com/file/d/1Uv7fbphZDUY4fpM7DCqIPsFHjN4hbf_L/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-outline nav-resume-desktop"
+        >
+          <i class="fa-solid fa-download"></i> Resume
+        </a>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            Available for Freelance, Agency &amp; Internship Opportunities
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Prashant Veer</span>
+          </h1>
+          <h2 class="hero-subtitle">Web Developer | Frontend Developer</h2>
+
+          <p class="hero-description">
+            I build modern, responsive and interactive websites that help businesses establish a strong digital presence.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-primary">
+              Explore My Work <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              Let's Work Together
+            </a>
+            <a
+              href="https://drive.google.com/file/d/1Uv7fbphZDUY4fpM7DCqIPsFHjN4hbf_L/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/univibecampus" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/prashant-veer-553b242a9" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:prashantveersingh0001@gmail.com" aria-label="Send Email">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+            <a href="https://wa.me/918797334178" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay">
+          <div class="code-card glass-card">
+            <div class="code-header">
+              <div class="window-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="code-filename">developer.js</span>
+              <span class="code-lang">JS</span>
+            </div>
+            <pre class="code-body"><code><span class="tk-keyword">const</span> <span class="tk-var">developer</span> <span class="tk-op">=</span> {
+  <span class="tk-prop">name</span>: <span class="tk-str">"Prashant Veer"</span>,
+  <span class="tk-prop">role</span>: <span class="tk-str">"Web &amp; Frontend Developer"</span>,
+  <span class="tk-prop">stack</span>: [
+    <span class="tk-str">"HTML5"</span>,
+    <span class="tk-str">"CSS3"</span>,
+    <span class="tk-str">"JavaScript"</span>
+  ],
+  <span class="tk-prop">focus</span>: <span class="tk-str">"Responsive &amp; Clean UI"</span>,
+  <span class="tk-prop">openTo</span>: [
+    <span class="tk-str">"Freelance Projects"</span>,
+    <span class="tk-str">"Agency Partnerships"</span>,
+    <span class="tk-str">"Internships &amp; Roles"</span>
+  ],
+  <span class="tk-fn">build</span>() {
+    <span class="tk-keyword">return</span> <span class="tk-str">"Fast, modern websites"</span>;
+  }
+};</code></pre>
+            <div class="code-footer">
+              <span class="terminal-prompt">&gt; developer.build()</span>
+              <span class="terminal-output">"Fast, modern websites"<span class="cursor-blink">|</span></span>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-top">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>Mobile-First UI</span>
+          </div>
+          <div class="floating-badge badge-bottom">
+            <i class="fa-solid fa-code"></i>
+            <span>Clean Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Introduction</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card glass-card reveal">
+            <p class="about-text">
+              I'm Prashant Veer, a Computer Science Engineering student and passionate Web Developer. I specialize in building responsive, modern and user-friendly websites using HTML, CSS and JavaScript.
+            </p>
+            <p class="about-text">
+              I enjoy transforming ideas into functional digital experiences and helping businesses establish their online presence.
+            </p>
+            <p class="about-text">
+              I'm currently open to freelance projects, agency collaborations, internships and full-time opportunities.
+            </p>
+          </div>
+
+          <div class="about-highlights reveal reveal-delay">
+            <div class="highlight-box glass-card">
+              <div class="icon-wrap"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div>
+                <h3>CSE Student</h3>
+                <p>Building strong computer science and frontend engineering foundations.</p>
+              </div>
+            </div>
+            <div class="highlight-box glass-card">
+              <div class="icon-wrap"><i class="fa-solid fa-handshake"></i></div>
+              <div>
+                <h3>Agency-Ready</h3>
+                <p>Reliable collaboration for digital marketing and web development agencies.</p>
+              </div>
+            </div>
+            <div class="highlight-box glass-card">
+              <div class="icon-wrap"><i class="fa-solid fa-bolt"></i></div>
+              <div>
+                <h3>Performance Focused</h3>
+                <p>Lightweight, accessible, and fast-loading interfaces without bloat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Tech Stack</span>
+          <h2 class="section-title">Skills &amp; Tools</h2>
+          <p class="section-subtitle">Core technologies and workflow tools I use to build and deploy reliable websites.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card glass-card reveal">
+            <div class="skill-icon html-color"><i class="fa-brands fa-html5"></i></div>
+            <h3>HTML5</h3>
+            <p>Semantic markup, SEO-friendly structure, and accessible layouts.</p>
+          </article>
+
+          <article class="skill-card glass-card reveal">
+            <div class="skill-icon css-color"><i class="fa-brands fa-css3-alt"></i></div>
+            <h3>CSS3</h3>
+            <p>Modern Flexbox, Grid, responsive styling, gradients, and smooth animations.</p>
+          </article>
+
+          <article class="skill-card glass-card reveal">
+            <div class="skill-icon js-color"><i class="fa-brands fa-js"></i></div>
+            <h3>JavaScript</h3>
+            <p>Clean ES6+ Vanilla JS for DOM interactivity, forms, and dynamic UI states.</p>
+          </article>
+
+          <article class="skill-card glass-card reveal">
+            <div class="skill-icon rwd-color"><i class="fa-solid fa-display"></i></div>
+            <h3>Responsive Web Design</h3>
+            <p>Mobile-first layouts tailored for phones, tablets, and desktop screens.</p>
+          </article>
+
+          <article class="skill-card glass-card reveal">
+            <div class="skill-icon git-color"><i class="fa-brands fa-git-alt"></i></div>
+            <h3>Git</h3>
+            <p>Version control, branching workflows, and clean commit management.</p>
+          </article>
+
+          <article class="skill-card glass-card reveal">
+            <div class="skill-icon gh-color"><i class="fa-brands fa-github"></i></div>
+            <h3>GitHub</h3>
+            <p>Repository hosting, code collaboration, and project documentation.</p>
+          </article>
+
+          <article class="skill-card glass-card reveal">
+            <div class="skill-icon vercel-color"><i class="fa-solid fa-triangle-exclamation vercel-icon"></i></div>
+            <h3>Vercel</h3>
+            <p>Fast production deployments, preview links, and custom domain setup.</p>
+          </article>
+
+          <article class="skill-card glass-card reveal">
+            <div class="skill-icon api-color"><i class="fa-solid fa-plug"></i></div>
+            <h3>API Integration</h3>
+            <p>Connecting frontend interfaces with REST APIs, forms, and external services.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Selected Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            A showcase of live platforms and responsive website demos built with clean frontend architecture.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card glass-card reveal">
+            <div class="project-media">
+              <div class="project-mockup univibe-mock">
+                <div class="mock-topbar">
+                  <span></span><span></span><span></span>
+                  <div class="mock-url">univibe.club</div>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-pill">Campus Community</div>
+                  <div class="mock-heading">UniVibe</div>
+                  <div class="mock-lines">
+                    <span></span>
+                    <span class="short"></span>
+                  </div>
+                  <div class="mock-cards">
+                    <div><i class="fa-solid fa-comments"></i> Discussions</div>
+                    <div><i class="fa-solid fa-users"></i> Students</div>
+                  </div>
+                </div>
+              </div>
+              <span class="project-badge">Live Platform</span>
+            </div>
+
+            <div class="project-content">
+              <span class="project-category">Student Community Platform</span>
+              <h3>UniVibe</h3>
+              <p>
+                An interactive student community platform designed to connect students through campus discussions and community features.
+              </p>
+              <div class="project-tags">
+                <span>TypeScript</span>
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Responsive UI</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://univibe.club" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Website
+                </a>
+                <a href="https://github.com/univibecampus/univibe" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-github"></i> Source Code
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal">
+            <div class="project-media">
+              <div class="project-mockup restaurant-mock">
+                <div class="mock-topbar">
+                  <span></span><span></span><span></span>
+                  <div class="mock-url">jashn-patna.vercel.app</div>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-pill warm">Restaurant &bull; Cafe &bull; Banquet</div>
+                  <div class="mock-heading">JASHN Patna</div>
+                  <div class="mock-lines">
+                    <span></span>
+                    <span class="short"></span>
+                  </div>
+                  <div class="mock-cards">
+                    <div><i class="fa-solid fa-utensils"></i> Menu &amp; Photos</div>
+                    <div><i class="fa-brands fa-whatsapp"></i> Table Booking</div>
+                  </div>
+                </div>
+              </div>
+              <span class="project-badge">Live Demo</span>
+            </div>
+
+            <div class="project-content">
+              <span class="project-category">Hospitality Web Design</span>
+              <h3>JASHN — Restaurant, Cafe &amp; Banquet</h3>
+              <p>
+                A luxury dark-themed restaurant website for Jashn (Patna) featuring filterable food menus, photography, banquet quotes, Google Maps directions and WhatsApp table reservations.
+              </p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>WhatsApp Booking</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://jashn-patna.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Website
+                </a>
+                <a href="https://github.com/univibecampus" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-github"></i> GitHub Profile
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal">
+            <div class="project-media">
+              <div class="project-mockup business-mock">
+                <div class="mock-topbar">
+                  <span></span><span></span><span></span>
+                  <div class="mock-url">bengaluru-clinic-booking-demo1.vercel.app</div>
+                </div>
+                <div class="mock-body">
+                  <div class="mock-pill blue">Booking &amp; Services</div>
+                  <div class="mock-heading">Business Website</div>
+                  <div class="mock-lines">
+                    <span></span>
+                    <span class="short"></span>
+                  </div>
+                  <div class="mock-cards">
+                    <div><i class="fa-solid fa-calendar-check"></i> Slot Booking</div>
+                    <div><i class="fa-brands fa-whatsapp"></i> WhatsApp Enquiry</div>
+                  </div>
+                </div>
+              </div>
+              <span class="project-badge">Live Demo</span>
+            </div>
+
+            <div class="project-content">
+              <span class="project-category">Business Web Design</span>
+              <h3>Business Website</h3>
+              <p>
+                A responsive clinic &amp; business booking website designed to showcase services, build trust and generate direct WhatsApp appointment enquiries.
+              </p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Booking Flow</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://bengaluru-clinic-booking-demo1.vercel.app/?c=12&client=1" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Preview
+                </a>
+                <a href="https://github.com/univibecampus/koramangala-dental-demo" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                  <i class="fa-brands fa-github"></i> Source Code
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">What I Offer</span>
+          <h2 class="section-title">Services</h2>
+          <p class="section-subtitle">
+            Tailored frontend development services for businesses, startups, and partner agencies.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card glass-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-building"></i></div>
+            <h3>Business Website Development</h3>
+            <p>Clean, trustworthy multi-section websites that present your services clearly and encourage enquiries.</p>
+          </article>
+
+          <article class="service-card glass-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-utensils"></i></div>
+            <h3>Restaurant Website Development</h3>
+            <p>Modern hospitality sites with easy-to-browse menus, location details, and direct contact options.</p>
+          </article>
+
+          <article class="service-card glass-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-rocket"></i></div>
+            <h3>Landing Page Development</h3>
+            <p>Focused, fast-loading landing pages designed to support marketing campaigns and conversions.</p>
+          </article>
+
+          <article class="service-card glass-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+            <h3>Responsive Website Design</h3>
+            <p>Pixel-conscious layouts that adapt smoothly across mobile phones, tablets, and desktops.</p>
+          </article>
+
+          <article class="service-card glass-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Website Redesign</h3>
+            <p>Refreshing outdated websites with modern typography, cleaner hierarchy, and better usability.</p>
+          </article>
+
+          <article class="service-card glass-card reveal">
+            <div class="service-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <h3>Website Deployment</h3>
+            <p>End-to-end hosting setup on platforms like Vercel with custom domain and SSL configuration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why-me">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Value Proposition</span>
+          <h2 class="section-title">Why Work With Me</h2>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-item glass-card reveal">
+            <i class="fa-solid fa-circle-check"></i>
+            <div>
+              <h3>Clean and organized code</h3>
+              <p>Maintainable HTML, CSS, and JavaScript structured for easy updates and handoffs.</p>
+            </div>
+          </div>
+
+          <div class="why-item glass-card reveal">
+            <i class="fa-solid fa-circle-check"></i>
+            <div>
+              <h3>Responsive development</h3>
+              <p>Every layout is built and tested to work cleanly across different screen sizes.</p>
+            </div>
+          </div>
+
+          <div class="why-item glass-card reveal">
+            <i class="fa-solid fa-circle-check"></i>
+            <div>
+              <h3>Modern UI design</h3>
+              <p>Thoughtful spacing, contrast, typography, and subtle interactions that look sharp.</p>
+            </div>
+          </div>
+
+          <div class="why-item glass-card reveal">
+            <i class="fa-solid fa-circle-check"></i>
+            <div>
+              <h3>On-time communication</h3>
+              <p>Clear progress updates and prompt replies so projects keep moving without friction.</p>
+            </div>
+          </div>
+
+          <div class="why-item glass-card reveal">
+            <i class="fa-solid fa-circle-check"></i>
+            <div>
+              <h3>Affordable project pricing</h3>
+              <p>Fair, transparent pricing suited for small businesses, startups, and agency white-label work.</p>
+            </div>
+          </div>
+
+          <div class="why-item glass-card reveal">
+            <i class="fa-solid fa-circle-check"></i>
+            <div>
+              <h3>Focus on client requirements</h3>
+              <p>Every section is built around your goals, audience, and actual business needs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">How I Work</span>
+          <h2 class="section-title">Work Process</h2>
+          <p class="section-subtitle">A clear, step-by-step workflow from initial idea to live deployment.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step glass-card reveal">
+            <span class="step-number">01</span>
+            <h3>Understand Requirements</h3>
+            <p>We discuss your business goals, target audience, required pages, and references.</p>
+          </article>
+
+          <article class="process-step glass-card reveal">
+            <span class="step-number">02</span>
+            <h3>Plan &amp; Design</h3>
+            <p>I structure the layout, visual hierarchy, color palette, and responsive sections.</p>
+          </article>
+
+          <article class="process-step glass-card reveal">
+            <span class="step-number">03</span>
+            <h3>Development</h3>
+            <p>I write clean, responsive HTML, CSS, and JavaScript with smooth interactions.</p>
+          </article>
+
+          <article class="process-step glass-card reveal">
+            <span class="step-number">04</span>
+            <h3>Testing &amp; Improvements</h3>
+            <p>Checking mobile responsiveness, links, speed, and refining details based on feedback.</p>
+          </article>
+
+          <article class="process-step glass-card reveal">
+            <span class="step-number">05</span>
+            <h3>Final Deployment</h3>
+            <p>Publishing the site live, connecting the domain, and handing over clean code.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Have a Project in Mind?</h2>
+          <p class="section-subtitle">
+            Let's build something amazing together. I'm available for freelance projects, agency partnerships and career opportunities.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <a href="mailto:prashantveersingh0001@gmail.com" class="contact-card glass-card">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <span class="contact-label">Email</span>
+                <span class="contact-value">prashantveersingh0001@gmail.com</span>
+              </div>
+            </a>
+
+            <a href="https://wa.me/918797334178" target="_blank" rel="noopener noreferrer" class="contact-card glass-card">
+              <div class="contact-icon whatsapp"><i class="fa-brands fa-whatsapp"></i></div>
+              <div>
+                <span class="contact-label">WhatsApp</span>
+                <span class="contact-value">+91 8797334178</span>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/prashant-veer-553b242a9" target="_blank" rel="noopener noreferrer" class="contact-card glass-card">
+              <div class="contact-icon linkedin"><i class="fa-brands fa-linkedin-in"></i></div>
+              <div>
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-value">linkedin.com/in/prashant-veer-553b242a9</span>
+              </div>
+            </a>
+
+            <a href="https://github.com/univibecampus" target="_blank" rel="noopener noreferrer" class="contact-card glass-card">
+              <div class="contact-icon github"><i class="fa-brands fa-github"></i></div>
+              <div>
+                <span class="contact-label">GitHub</span>
+                <span class="contact-value">github.com/univibecampus</span>
+              </div>
+            </a>
+          </div>
+
+          <form
+            class="contact-form glass-card reveal reveal-delay"
+            id="contactForm"
+            action="/api/contact"
+            method="POST"
+            novalidate
+          >
+            <input type="text" name="_honey" style="display: none" tabindex="-1" autocomplete="off" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your full name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Website project, agency collaboration, or internship" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Tell me a bit about your project, timeline, or opportunity..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <h3>Prashant Veer</h3>
+        <p>Web Developer</p>
+      </div>
+
+      <div class="footer-socials">
+        <a href="https://github.com/univibecampus" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/prashant-veer-553b242a9" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://wa.me/918797334178" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="mailto:prashantveersingh0001@gmail.com" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+
+      <div class="footer-right">
+        <p class="copyright">&copy; <span id="year"></span> Prashant Veer. All rights reserved.</p>
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
