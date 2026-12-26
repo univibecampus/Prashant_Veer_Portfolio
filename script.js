@@ -72,11 +72,23 @@ document.addEventListener('DOMContentLoaded', () => {
     backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
-  // Contact Form Submission (Resend via Vercel API)
+  // Pre-fill Project Type from CTA buttons (e.g., White-Label Agency Partnership)
+  const subjectSelect = document.getElementById('subject');
+  document.querySelectorAll('[data-preset-subject]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const preset = trigger.getAttribute('data-preset-subject');
+      if (subjectSelect && preset) {
+        subjectSelect.value = preset;
+      }
+    });
+  });
+
+  // Contact Form Submission (Resend via Vercel API + mailto fallback)
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
   const submitBtn = document.getElementById('submitBtn');
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const defaultBtnHtml = '<i class="fa-solid fa-paper-plane"></i> Send Inquiry';
 
   function toReadableError(value, fallback = 'Could not send message.') {
     if (!value) return fallback;
@@ -89,6 +101,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (typeof value.error === 'string' && value.error.trim()) return value.error.trim();
     }
     return fallback;
+  }
+
+  function buildMailtoHref({ name, email, subject, message }) {
+    const bodyLines = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Project Type: ${subject}`,
+      '',
+      message
+    ];
+    return `mailto:prashantveersingh0001@gmail.com?subject=${encodeURIComponent(
+      `[Portfolio Inquiry] ${subject}`
+    )}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
   }
 
   if (contactForm && formStatus && submitBtn) {
@@ -114,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!name || !email || !subject || !message) {
         formStatus.className = 'form-status error';
-        formStatus.textContent = 'Please fill out Name, Email, Subject, and Message.';
+        formStatus.textContent = 'Please fill out Name, Email, Project Type, and Message.';
         if (!name) nameInput?.focus();
         else if (!email) emailInput?.focus();
         else if (!subject) subjectInput?.focus();
@@ -164,21 +189,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         formStatus.className = 'form-status success';
-        formStatus.textContent = 'Message sent successfully. I will get back to you soon.';
+        formStatus.textContent = 'Inquiry sent successfully. I will reply via email soon.';
         contactForm.reset();
       } catch (err) {
         formStatus.className = 'form-status error';
         const detail =
           err?.name === 'AbortError'
-            ? 'Request timed out. Please try again.'
-            : toReadableError(err?.message, 'Could not send message.');
-        formStatus.innerHTML = `${detail} Email <a href="mailto:prashantveersingh0001@gmail.com" style="text-decoration:underline;">prashantveersingh0001@gmail.com</a> or message <a href="https://wa.me/918797334178" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp</a>.`;
+            ? 'Request timed out.'
+            : toReadableError(err?.message, 'Could not send message via API.');
+        const mailtoHref = buildMailtoHref({ name, email, subject, message });
+        formStatus.innerHTML = `${detail} <a href="${mailtoHref}" style="text-decoration:underline;">Open pre-filled email</a> or email <a href="mailto:prashantveersingh0001@gmail.com" style="text-decoration:underline;">prashantveersingh0001@gmail.com</a>.`;
       } finally {
         clearTimeout(timeoutId);
         isSubmitting = false;
         submitBtn.disabled = false;
         submitBtn.removeAttribute('aria-busy');
-        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+        submitBtn.innerHTML = defaultBtnHtml;
       }
     });
   }
